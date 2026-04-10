@@ -1,0 +1,36 @@
+version: "3.8"
+
+services:
+  db:
+    image: postgres:16.1-alpine3.19
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=staging
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  db-restore:
+    image: postgres:16.1-alpine3.19
+    volumes:
+      - ./data:/data
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=postgres
+      - POSTGRES_DB=staging
+    command: >
+      bash -c "
+        echo 'PostgreSQL is ready, creating doadmin role...';
+        PGPASSWORD=postgres psql -h db -U postgres -c 'CREATE ROLE doadmin WITH LOGIN SUPERUSER;';
+        echo 'Starting restore...';
+        PGPASSWORD=postgres pg_restore -h db -U postgres -d staging --clean --if-exists --no-owner --role=postgres /data/data.sql;
+      "
+    depends_on:
+      db:
+        condition: service_healthy

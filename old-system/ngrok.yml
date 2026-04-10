@@ -1,0 +1,8 @@
+# production
+# authtoken: 2XJfHiXSrPMImG3oGbyTuXhvtjW_3KR4r2mcfSXuX2YLCtc6e
+# Staging
+authtoken: 2Xc1sK3idYIP9dX9m1RcKmpylTq_2FCYJJCp7d1ZnjmpN7iHy
+tunnels:
+  example:
+    proto: http
+    addr: 80

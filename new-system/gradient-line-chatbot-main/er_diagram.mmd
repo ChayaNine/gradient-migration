@@ -1,0 +1,124 @@
+erDiagram
+    Brand {
+        int id PK
+        string name
+    }
+    BrandInfo {
+        int id PK
+        int brand_id FK
+        enum llm_provider
+        string llm_model_name
+        string llm_api_key
+        string rag_retriever_dir
+        string google_service_account_path
+        string tiktok_shop_id
+    }
+    BrandCampaign {
+        int id PK
+        int brand_id FK
+        string name
+    }
+    BrandCampaignChatStep {
+        int id PK
+        string brand_campaign_id
+        int chat_step_id FK
+        int step_order
+    }
+    Kol {
+        int id PK
+        string name
+        string kol_type
+        string picture_url
+        string tiktok_account
+        string tiktok_creator_id
+    }
+    KolLine {
+        int id PK
+        int brand_id FK
+        int kol_id FK
+        string line_user_id
+        bool is_active
+    }
+    KolCampaign {
+        int id PK
+        string brand_campaign_id
+        int kol_line_id FK
+        int kol_order_id FK
+        int kol_video_id FK
+        bool is_completed
+        bool is_rejected
+    }
+    KolProcess {
+        int id PK
+        int kol_campaign_id FK
+        int chat_step_id FK
+        datetime start_timestamp
+        int remind_count
+        datetime next_remind_time
+    }
+    KolOrder {
+        int id PK
+        string brand_campaign_id
+        int kol_line_id FK
+        int form_response_id FK
+        json response_details
+        bool is_parcel_sent
+        bool is_parcel_received
+    }
+    KolVideo {
+        int id PK
+        string brand_campaign_id
+        int kol_line_id FK
+        string video_link
+        string gen_code
+        bool is_pass
+    }
+    LineChatLog {
+        int id PK
+        int brand_id FK
+        int kol_process_id FK
+        string message_type
+        string text
+        string current_conversation
+    }
+    ChatStep {
+        int id PK
+        int brand_id FK
+        string name
+        int denied_step_id FK
+        string pass_step_prompt
+        enum check_before_pass
+        bool is_faq_active
+        int remind_start
+        int remind_interval
+        int remind_limit
+    }
+    FormResponse {
+        int id PK
+        int brand_id FK
+        string name
+        bool is_active
+        string url
+        json response
+    }
+    BrandInfo }o--|| Brand : brand_id
+    BrandCampaign }o--|| Brand : brand_id
+    BrandCampaignChatStep }o--|| BrandCampaign : brand_campaign_id
+    BrandCampaignChatStep }o--|| ChatStep : chat_step_id
+    KolLine }o--|| Kol : kol_id
+    KolLine }o--|| Brand : brand_id
+    KolCampaign }o--|| BrandCampaign : brand_campaign_id
+    KolCampaign }o--|| KolLine : kol_line_id
+    KolCampaign }o--|| KolOrder : kol_order_id
+    KolCampaign }o--|| KolVideo : kol_video_id
+    KolProcess }o--|| KolCampaign : kol_campaign_id
+    KolProcess }o--|| ChatStep : chat_step_id
+    KolOrder }o--|| BrandCampaign : brand_campaign_id
+    KolOrder }o--|| KolLine : kol_line_id
+    KolOrder }o--|| FormResponse : form_response_id
+    KolVideo }o--|| BrandCampaign : brand_campaign_id
+    KolVideo }o--|| KolLine : kol_line_id
+    LineChatLog }o--|| Brand : brand_id
+    LineChatLog }o--|| KolProcess : kol_process_id
+    ChatStep }o--|| ChatStep : denied_step_id
+    FormResponse }o--|| Brand : brand_id

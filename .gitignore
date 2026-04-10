@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.zip
+.env
+node_modules/
+.service_account/
+*.json
